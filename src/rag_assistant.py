@@ -1,4 +1,5 @@
 from pathlib import Path
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from hybrid_retriever import HybridRetriever, chunk_document
 
 
@@ -18,19 +19,22 @@ def load_markdown_corpus(data_dir: str = "data", chunk_size: int = 80, overlap: 
 class GroundedRAGAssistant:
     """Retrieves top-k chunks via Hybrid RRF and formats deterministic citation-backed answers."""
 
-    def __init__(self, data_dir: str = "data", min_lexical_overlap: int = 1):
+    def __init__(self, data_dir: str = "data", min_content_overlap: int = 2):
         self.chunks = load_markdown_corpus(data_dir=data_dir)
         self.retriever = HybridRetriever(self.chunks)
-        self.min_lexical_overlap = min_lexical_overlap
+        self.min_content_overlap = min_content_overlap
+
+    def _content_tokens(self, text: str) -> set[str]:
+        return {t for t in self.retriever._tokenize(text) if t not in ENGLISH_STOP_WORDS and len(t) > 1}
 
     def answer(self, query: str, top_k: int = 2) -> dict:
-        q_tokens = set(self.retriever._tokenize(query))
+        q_tokens = self._content_tokens(query)
         hits = self.retriever.search(query, top_k=top_k)
 
         valid_hits = []
         for hit in hits:
-            doc_tokens = set(self.retriever._tokenize(hit["text"]))
-            if len(q_tokens & doc_tokens) >= self.min_lexical_overlap:
+            doc_tokens = self._content_tokens(hit["text"])
+            if len(q_tokens & doc_tokens) >= self.min_content_overlap:
                 valid_hits.append(hit)
 
         if not valid_hits:
