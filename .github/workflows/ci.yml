@@ -1,4 +1,4 @@
-name: CI
+name: Hybrid RAG CI
 on: [push, pull_request]
 jobs:
   test:
@@ -7,9 +7,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest
-          python3 -m py_compile $(find . -name '*.py' -not -path './.git/*')
-          if [ -d tests ] && [ -n "$(find tests -name 'test_*.py')" ]; then pytest -q; fi
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest && pytest -v
