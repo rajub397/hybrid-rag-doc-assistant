@@ -40,28 +40,25 @@ flowchart LR
 
 ```text
 hybrid-rag-doc-assistant/
- .github/workflows/          # GitHub Actions CI workflow (pytest)
- data/
-   ├── architecture_notes.md   # System architecture documentation
-   ├── ml_pipeline_guide.md    # ML pipeline reference guide
-   └── sql_warehouse_guide.md  # SQL warehouse reference guide
- src/
-   ├── hybrid_retriever.py     # BM25 + TF-IDF + RRF retrieval engine
-   └── rag_assistant.py        # Grounded answering & abstention logic
- tests/
-   └── test_hybrid_rag.py      # Retrieval & grounding pytest suite
- requirements.txt            # Python dependencies (incl. scikit-learn)
- .gitignore
- README.md
+├── .github/workflows/          # GitHub Actions CI workflow (pytest)
+├── data/
+│   ├── architecture_notes.md   # System architecture documentation
+│   ├── ml_pipeline_guide.md    # ML pipeline reference guide
+│   └── sql_warehouse_guide.md  # SQL warehouse reference guide
+├── src/
+│   ├── hybrid_retriever.py     # BM25 + TF-IDF + RRF retrieval engine
+│   └── rag_assistant.py        # Grounded answering & abstention logic
+├── tests/
+│   └── test_hybrid_rag.py      # Retrieval & grounding pytest suite
+├── requirements.txt            # Python dependencies (incl. scikit-learn)
+├── .gitignore
+└── README.md
 ```
 
 ## Quick Start & Usage
 
 ```bash
-# Install dependencies (requires scikit-learn)
 pip install -r requirements.txt
-
-# Run the assistant
 python3 src/rag_assistant.py
 ```
 
@@ -69,10 +66,6 @@ python3 src/rag_assistant.py
 
 ```bash
 pytest -v
-# tests/test_hybrid_rag.py::test_chunk_document_overlap PASSED            [ 33%]
-# tests/test_hybrid_rag.py::test_hybrid_rrf_ranking PASSED                [ 66%]
-# tests/test_hybrid_rag.py::test_grounded_rag_citations_and_abstention PASSED [100%]
-# 3 passed in 12.01s
 ```
 
 ## Tech Stack
